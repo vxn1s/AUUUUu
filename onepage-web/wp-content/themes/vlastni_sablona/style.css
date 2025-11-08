@@ -1,0 +1,699 @@
+/*
+Theme Name: Moje Vlastní Šablona
+Author: Ivan Gemela
+Version: AUuuuuuu
+*/
+
+/* ----------------- Body ----------------- */
+body {
+    background-color: #f0f0f0;
+    font-family: "Unbounded", sans-serif;
+    font-size: 16px;
+    margin: 0;
+    scroll-behavior: smooth;
+    color: #222;
+}
+
+/* === HEADER === */
+header {
+    background: linear-gradient(180deg, #fdfdfd 0%, #ececec 100%);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 10px 0;
+    animation: fadeInDown 0.8s ease;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* === Logo === */
+.logo img {
+    width: 70px;
+    height: auto;
+    transition: transform 0.3s ease;
+}
+
+.logo img:hover {
+    transform: scale(1.1);
+}
+
+/* === Navigace === */
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 40px;
+    margin: 0;
+    padding: 0;
+}
+
+.main-nav a {
+    text-decoration: none;
+    font-weight: 600;
+    font-family: 'Unbounded', sans-serif;
+    color: #333;
+    transition: color 0.3s, transform 0.3s;
+    position: relative;
+}
+
+/* Podtržení při hoveru */
+.main-nav a::after {
+    content: '';
+    display: block;
+    height: 2px;
+    width: 0%;
+    background-color: #000;
+    transition: width 0.3s ease;
+    margin-top: 3px;
+}
+
+.main-nav a:hover::after {
+    width: 100%;
+}
+
+.main-nav a:hover {
+    color: #000;
+    transform: translateY(-2px);
+}
+
+/* === Responsivita === */
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .main-nav ul {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .logo img {
+        width: 60px;
+    }
+}
+
+/* === Animace === */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* === HOME SECTION === */
+#home {
+    background-color: #f8f8f8;
+    padding-bottom: 80px;
+}
+
+/* === HERO SECTION === */
+.hero-section {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.collection-photo {
+    position: relative;
+    width: 100%;
+    height: 70vh;
+    overflow: hidden;
+    border-radius: 0 0 15px 15px;
+}
+
+.collection-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(80%);
+    transition: transform 0.8s ease;
+}
+
+.collection-photo:hover img {
+    transform: scale(1.05);
+}
+
+/* === TEXT POD OBRÁZKEM === */
+.hero-text {
+    margin-top: 30px;
+    color: #111;
+}
+
+.hero-text h1 {
+    font-size: 3em;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 800;
+}
+
+.hero-text p {
+    font-size: 1.2em;
+    color: #555;
+    margin-top: 10px;
+    font-style: italic;
+}
+
+/* === COLLECTIONS === */
+.collections {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.collection-title {
+    text-align: center;
+    font-size: 2.5em;
+    margin: 60px 0 30px;
+    color: #000;
+    position: relative;
+}
+
+.collection-title::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 4px;
+    background-color: #000;
+    margin: 15px auto 0;
+    border-radius: 2px;
+}
+
+/* === PRODUKTY === */
+.box-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 30px;
+}
+
+.box {
+    background-color: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.box:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+.box-img {
+    position: relative;
+    overflow: hidden;
+}
+
+.box-img img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.box:hover img {
+    transform: scale(1.08);
+    filter: brightness(85%);
+}
+
+.box h2 {
+    font-size: 1.1em;
+    font-weight: 700;
+    color: #111;
+    margin: 15px 10px 5px;
+}
+
+.price {
+    font-size: 1em;
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+/* === RESPONSIVITA === */
+@media (max-width: 768px) {
+    .collection-photo {
+        height: 50vh;
+    }
+
+    .hero-text h1 {
+        font-size: 2em;
+    }
+
+    .hero-text p {
+        font-size: 1em;
+    }
+
+    .collection-title {
+        font-size: 2em;
+    }
+
+    .box-img img {
+        height: 250px;
+    }
+}
+
+
+
+/* === ABOUT SECTION === */
+#about {
+    background: linear-gradient(135deg, #ffffff 40%, #f0f0f0 100%);
+    padding: 80px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.about-container {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 1100px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.about-text {
+    flex: 1 1 450px;
+    text-align: left;
+    padding: 20px;
+    animation: fadeInLeft 1s ease;
+}
+
+.about-text h2 {
+    font-size: 2.2em;
+    margin-bottom: 20px;
+    color: #111;
+    border-left: 5px solid black;
+    padding-left: 10px;
+}
+
+.about-text p {
+    font-size: 1.1em;
+    color: #333;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.btn-about {
+    display: inline-block;
+    background-color: #000;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 12px 25px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.btn-about:hover {
+    background-color: #444;
+    transform: translateY(-2px);
+}
+
+.about-image {
+    flex: 1 1 400px;
+    display: flex;
+    justify-content: center;
+    animation: fadeInRight 1s ease;
+}
+
+.about-image img {
+    width: 100%;
+    max-width: 450px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.about-image img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.35);
+}
+
+/* === ANIMACE === */
+@keyframes fadeInLeft {
+    from { opacity: 0; transform: translateX(-30px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInRight {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* === RESPONSIVITA === */
+@media (max-width: 768px) {
+    #about {
+        padding: 50px 15px;
+    }
+    .about-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .about-text h2 {
+        border-left: none;
+    }
+    .about-image img {
+        max-width: 90%;
+    }
+}
+
+
+/* === CONTACT SECTION === */
+#contacts {
+    background-color: #f4f4f4;
+    padding: 80px 20px;
+    border-top: 2px solid #ddd;
+}
+
+.contact-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.contact-title {
+    text-align: center;
+    font-size: 2.5em;
+    margin-bottom: 15px;
+    color: #111;
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.contact-intro {
+    text-align: center;
+    font-size: 1.1em;
+    color: #555;
+    margin-bottom: 50px;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.contact-info h3 {
+    color: #000;
+    font-size: 1.4em;
+    margin-bottom: 10px;
+    border-left: 4px solid #000;
+    padding-left: 10px;
+}
+
+.contact-info p {
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 1em;
+}
+
+.opening-hours {
+    list-style: none;
+    padding: 0;
+    margin-top: 10px;
+}
+
+.opening-hours li {
+    margin-bottom: 8px;
+    font-size: 1em;
+}
+
+.opening-hours span {
+    display: block;
+    font-size: 0.9em;
+    color: #666;
+}
+
+/* === MAP === */
+.contact-map iframe {
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+}
+
+.contact-map iframe:hover {
+    transform: scale(1.02);
+}
+
+/* === RESPONSIVITA === */
+@media (max-width: 900px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-map iframe {
+        height: 300px;
+    }
+}
+
+
+/* === FOOTER (SVĚTLÝ ŠEDÝ GRADIENT) === */
+footer {
+    background: linear-gradient(180deg, #f9f9f9 0%, #e6e6e6 100%);
+    color: #333;
+    padding: 60px 20px 25px;
+    text-align: center;
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+    border-top: 1px solid #d0d0d0;
+    position: relative;
+    animation: fadeInUp 1s ease;
+}
+
+.footer-container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.footer-text p {
+    font-size: 1.1em;
+    color: #444;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.footer-social {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 30px;
+}
+
+.footer-social a img {
+    width: 45px;
+    height: 45px;
+    transition: transform 0.3s ease, filter 0.3s ease;
+    filter: grayscale(100%) brightness(0.4);
+}
+
+.footer-social a:hover img {
+    transform: scale(1.2);
+    filter: brightness(1.2) saturate(1.5);
+}
+
+/* Barevné hover efekty ikon */
+.footer-social a[href*="instagram"]:hover img {
+    filter: drop-shadow(0 0 6px #e1306c) saturate(1.8);
+}
+
+.footer-social a[href*="facebook"]:hover img {
+    filter: drop-shadow(0 0 6px #1877f2) saturate(1.8);
+}
+
+.footer-social a[href*="twitter"]:hover img {
+    filter: drop-shadow(0 0 6px #000000) saturate(1.8);
+}
+
+.footer-bottom {
+    font-size: 0.9em;
+    color: #666;
+    border-top: 1px solid #ccc;
+    padding-top: 15px;
+}
+
+/* === ANIMACE === */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* === RESPONSIVITA === */
+@media (max-width: 768px) {
+    .footer-social {
+        gap: 25px;
+    }
+
+    .footer-text p {
+        font-size: 1em;
+        padding: 0 10px;
+    }
+}
+
+
+
+/* === ANIMACE VSTUPU === */
+footer {
+    animation: fadeInUp 1s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* === RESPONSIVITA === */
+@media (max-width: 768px) {
+    .footer-social {
+        gap: 25px;
+    }
+
+    .footer-text p {
+        font-size: 1em;
+    }
+}
+
+/* ----------------- 404 Page ----------------- */
+.error-404 .container {
+    text-align: center;
+    padding: 60px 30px;
+    background: linear-gradient(135deg, #e4e4e4, #b3b3b3);
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    max-width: 700px;
+    margin: 50px auto;
+    transition: transform 0.3s ease;
+}
+.error-404 .container:hover {
+    transform: scale(1.02);
+}
+.error-404 h1 {
+    font-size: 4em;
+    margin-bottom: 25px;
+    color: #222;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+}
+.error-404 p {
+    font-size: 1.3em;
+    margin-bottom: 40px;
+    color: #333;
+    line-height: 1.8;
+}
+.error-404 .back-home {
+    display: inline-block;
+    padding: 15px 30px;
+    background-color: #000;
+    color: #fff;
+    border-radius: 10px;
+    font-weight: 900;
+    font-size: 1.1em;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+}
+.error-404 .back-home:hover {
+    background-color: #444;
+    transform: translateY(-3px) scale(1.05);
+}
+.error-404 .error-image img {
+    max-width: 100%;
+    width: 350px;
+    margin-top: 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+}
+.error-404 .error-image img:hover {
+    transform: rotate(-2deg) scale(1.03);
+}
+
+
+
+/*  Mobilní telefony */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .text1 {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    section {
+        padding: 40px 10px;
+    }
+
+    .collection-photo img {
+        height: auto;
+        max-width: 95%;
+    }
+
+    .produkty {
+        grid-template-columns: 1fr;
+    }
+
+    .map iframe {
+        width: 100%;
+        height: 300px;
+    }
+
+    .ikony {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .box {
+        width: 100%;
+    }
+}
+
+/*  Tablety */
+@media (min-width: 769px) and (max-width: 1024px) {
+    header {
+        padding: 15px 30px;
+    }
+
+    .produkty {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    section {
+        padding: 60px 40px;
+    }
+}
+
+/*  Velké obrazovky */
+@media (min-width: 1200px) {
+    .produkty {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
